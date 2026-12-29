@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Story Studio</title>
+<meta name="theme-color" content="#efe8d8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="The Story Nook">
+<title>The Story Nook</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%3Crect%20x%3D%222.5%22%20y%3D%222.5%22%20width%3D%2259%22%20height%3D%2259%22%20rx%3D%2214%22%20fill%3D%22%23f4ead4%22%20stroke%3D%22%23b9a98e%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%223%203%22%2F%3E%0A%3Cpath%20d%3D%22M32%2023%20C27%2019%2019%2018%2012%2021%20L12%2046%20C19%2043%2027%2044%2032%2048%20Z%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%237d6a52%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M32%2023%20C37%2019%2045%2018%2052%2021%20L52%2046%20C45%2043%2037%2044%2032%2048%20Z%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%237d6a52%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M32%2023%20L32%2048%22%20stroke%3D%22%237d6a52%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M17%2028%20L27%2030%20M17%2034%20L27%2036%20M37%2030%20L47%2028%20M37%2036%20L47%2034%22%20stroke%3D%22%23c9b892%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M43%2017%20C39%2012%2043%207%2048%208%20C51%2012%2048%2017%2043%2017%20Z%22%20fill%3D%22%238f9d7e%22%2F%3E%0A%3Cpath%20d%3D%22M43%2017%20C41%2020%2040%2022%2039%2024%22%20stroke%3D%22%237d6a52%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3C%2Fsvg%3E">
+
 <style>
   :root{
     --mint:#d9fbef; --pink:#ffe3f1; --blue:#dff1ff; --lilac:#ece2ff; --cream:#fffaf2;
@@ -650,6 +655,27 @@
   .card-acts{display:flex;gap:6px;justify-content:flex-end;width:100%;}
   /* ===== Build 101: keyboard-safe app height ===== */
   .app{height:var(--app-h,100dvh) !important;}
+  /* ===== Build 102: all-device responsive polish ===== */
+  html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  img,svg,video,canvas{max-width:100%;}
+  .drawer{max-width:94vw !important;}
+  @media (max-width:700px){
+    body.dock .app{margin-left:0 !important;}
+    body.dock .drawer{box-shadow:4px 0 24px rgba(0,0,0,.18) !important;}
+  }
+  @media (max-width:480px){
+    .topbar{padding-left:8px !important;padding-right:8px !important;gap:6px !important;}
+    .chat{padding:14px 10px 10px !important;gap:8px !important;}
+    .bubble{padding:14px 16px !important;}
+    .home-card{padding:12px 11px !important;}
+    .sheet{border-radius:20px 20px 0 0 !important;}
+  }
+  @media (min-width:1100px){
+    .chat,.composer,.whorow{max-width:980px;margin-left:auto;margin-right:auto;width:100%;}
+  }
+  @media (max-height:520px){
+    .sheet{max-height:96dvh !important;}
+  }
 </style>
 </head>
 <body data-frame="none">
@@ -663,7 +689,7 @@
     <div class="brand">
       <span class="hd-av" id="headerAv">📖</span>
       <div class="brand-txt">
-        <div class="title" id="chatTitle">Story Studio</div>
+        <div class="title" id="chatTitle">The Story Nook</div>
         <div class="status" id="chatStatus">import a backup or start a new chat</div>
       </div>
     </div>
@@ -1323,13 +1349,13 @@
     const chatEl=$("#chat"); const th=cur();
     if(th) applySceneBG(th);
     if(!th){
-      $("#chatTitle").textContent="Story Studio";
+      $("#chatTitle").textContent="The Story Nook";
       $("#chatStatus").textContent="import a backup or start a new chat";
       $("#whorow").style.display="none"; $("#composer").style.display="none";
       const ccE=$("#coverCard"); if(ccE) ccE.style.display="none";
       const fbE=$("#fabs"); if(fbE) fbE.style.display="none";
       const ha=$("#headerAv"); if(ha) ha.textContent="📖";
-      chatEl.innerHTML='<div class="empty-state"><div class="big">📖</div><h2>Welcome to Story Studio</h2>'+
+      chatEl.innerHTML='<div class="empty-state"><div class="big">📖</div><h2>Welcome to The Story Nook</h2>'+
         '<p>Import your backup (the <b>.json</b> file) to load all your chats, characters, NPCs and lore — or start a blank chat.</p>'+
         '<div class="btn-row" style="width:100%;max-width:340px;"><button class="btn" id="emptyImport">⤓ Import JSON</button><button class="btn alt" id="emptyNew">＋ New chat</button></div></div>';
       chatEl.querySelector("#emptyImport").onclick=()=>$("#fileInput").click();
